@@ -155,8 +155,7 @@ def run(args, rng, independent=False, data=None):
         scores = model.observe(actual, row, pred, conf)
         locks += not old and model.locked
         unlocks += old and not model.locked
-        if i % args.display == 0 or old != model.locked or i == len(nt):
-            print(f'Event={i:06d} | Actual={actual:04d} | Candidate={pred:04d} | Confidence={conf:8.3%} | PA={scores[0]:7.2%} | PB={scores[1]:7.2%} | Joint={scores[2]:7.2%} | Lock={model.locked} | Output={pred if use else "ABSTAIN"}')
+        print(f'Event={i:06d} | Actual={actual:04d} | Candidate={pred:04d} | Confidence={conf:8.3%} | PA={scores[0]:7.2%} | PB={scores[1]:7.2%} | Joint={scores[2]:7.2%} | Lock={model.locked} | Output={pred if use else "ABSTAIN"}')
     print(f'Events={len(nt)} | Forced accuracy={correct/len(nt):.4%} | Random baseline observed={baseline/len(nt):.4%} | Uniform theoretical={1/args.limit:.4%}')
     print(f'Accepted={accepted} | Coverage={accepted/len(nt):.2%} | Locks={locks} | Unlocks={unlocks}')
     print('Accepted accuracy:', f'{accepted_correct/accepted:.4%}' if accepted else 'undefined (abstained)')
@@ -462,8 +461,7 @@ def run_camera(args,rng):
                 scores=model.observe(actual,row,pred,conf)
                 locks+=not old and model.locked
                 unlocks+=old and not model.locked
-                if i==1 or i%args.display==0 or old!=model.locked or i==args.events:
-                    print(f'Event={i:06d} | arrival={row[0]:.3f}ms | wavelength_proxy={row[1]:.3f}nm | '
+                print(f'Event={i:06d} | arrival={row[0]:.3f}ms | wavelength_proxy={row[1]:.3f}nm | '
                           f'Actual={actual:04d} | Candidate={pred:04d} | Confidence={conf:8.3%} | '
                           f'PA={scores[0]:7.2%} | PB={scores[1]:7.2%} | Joint={scores[2]:7.2%} | '
                           f'Lock={model.locked} | Output={pred if use else "ABSTAIN"} | '
@@ -488,13 +486,13 @@ def main():
     p = argparse.ArgumentParser(description='Non-Markovian dual persistent physical correlation model')
     p.add_argument('--limit', type=int, default=10)
     p.add_argument('--train', type=int, default=20)
-    p.add_argument('--validation', type=int, default=200)
-    p.add_argument('--events', type=int, default=500)
+    p.add_argument('--validation', type=int, default=20)
+    p.add_argument('--events', type=int, default=50)
     p.add_argument('--noise', type=float, default=0.12)
-    p.add_argument('--window', type=int, default=200)
+    p.add_argument('--window', type=int, default=20)
     p.add_argument('--threshold', type=float, default=0.98)
     p.add_argument('--confidence', type=float, default=0.95)
-    p.add_argument('--display', type=int, default=500)
+    p.add_argument('--display', type=int, default=50)
     p.add_argument('--seed', type=int, default=42)
     p.add_argument('--csv')
     p.add_argument('--camera',type=int,nargs='?',const=0,help='Use USB camera (index defaults to 0)')
